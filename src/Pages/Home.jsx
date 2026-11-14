@@ -5,11 +5,12 @@ import {
   Sparkles, ArrowRight, Star, QrCode,
 } from 'lucide-react';
 
+import qrImage from '../assets/qr.jpeg';
+
 const FORM_URL = 'https://forms.gle/cMPKHFgn7tcqgGyi9';
 
-/* 👉 Put your payment QR image in /public (e.g. /public/payment-qr.png)
-   and set the path below. While it is empty, a placeholder box is shown. */
-const QR_SRC = ''; // e.g. '/payment-qr.png'
+
+const QR_SRC = qrImage; 
 
 const chunky = 'border-4 border-purple-900 shadow-[0_8px_0_0_#581c87]';
 
@@ -137,7 +138,6 @@ const Home = () => (
         </div>
       </section>
 
-      {/* PAYMENT QR */}
       
       {/* STEPS */}
       <section>
@@ -153,6 +153,7 @@ const Home = () => (
         </div>
       </section>
 
+      {/* PAYMENT QR */}
       <section className={`max-w-3xl mx-auto bg-pink-100 rounded-[2.5rem] p-7 md:p-10 flex flex-col md:flex-row items-center gap-8 ${chunky}`}>
         <div className="relative shrink-0 bg-white rounded-3xl border-4 border-purple-900 p-4">
           <div className="w-56 h-56 md:w-64 md:h-64 flex items-center justify-center rounded-2xl overflow-hidden">
@@ -168,7 +169,6 @@ const Home = () => (
         </div>
         <div className="text-center md:text-left space-y-4">
           <h3 className="font-display text-4xl md:text-5xl font-bold flex items-center justify-center md:justify-start gap-3">
-            <CreditCard className="text-pink-500" size={40} />
             Scan to Pay
           </h3>
           <p className="inline-block bg-yellow-300 border-4 border-purple-900 rounded-full px-6 py-1.5 font-display text-2xl font-bold">
@@ -180,19 +180,27 @@ const Home = () => (
 
       {/* CTA */}
       <section className={`relative overflow-hidden bg-purple-700 text-white rounded-[3rem] text-center px-6 py-14 md:py-20 ${chunky}`}>
-        <h3 className="font-display text-4xl md:text-6xl font-bold mb-9">Ready to take the next step?</h3>
-        <a
-          href={FORM_URL}
-          className="inline-flex items-center gap-3 bg-yellow-300 text-purple-900 rounded-full border-4 border-purple-900 text-2xl md:text-3xl font-display font-bold py-5 px-10 md:px-14 shadow-[0_8px_0_0_#581c87] hover:scale-105 active:translate-y-2 active:shadow-none transition-all focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-yellow-300"
-        >
-          <FileText size={30} />
-          Register Now
-          <ArrowRight size={30} />
-        </a>
-        <p className="mt-9 inline-flex items-center gap-2 bg-white/15 rounded-full px-6 py-3 font-bold">
-          Fill out the EDUCATE Google Registration Form
-        </p>
-      </section>
+  <h3 className="font-display text-4xl md:text-6xl font-bold mb-9 leading-tight">
+    Ready to take the next step?
+    <br />
+    <span className="text-yellow-300">Click On Register Now</span>
+    <br />
+    <p className="mt-9 inline-flex items-center gap-2 bg-white/15 rounded-full px-6 py-3 ">
+    Fill out the Google Registration Form
+  </p>
+
+  </h3>
+  <a
+    href={FORM_URL}
+    target="_blank"
+    rel="noopener noreferrer"
+    className="inline-flex items-center gap-3 bg-yellow-300 text-purple-900 rounded-full border-4 border-purple-900 text-2xl md:text-3xl font-display font-bold py-5 px-10 md:px-14 shadow-[0_8px_0_0_#581c87] hover:scale-105 active:translate-y-2 active:shadow-none transition-all focus-visible:outline-4 focus-visible:outline-offset-4 focus-visible:outline-yellow-300"
+  >
+    <FileText size={30} />
+    Register Now
+  </a>
+  
+</section>
     </main>
 
     <footer className="bg-purple-950 text-purple-200 text-center py-10 px-4 text-sm font-semibold">
